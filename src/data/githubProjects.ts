@@ -9,6 +9,14 @@ export type Project = {
 
 const STATIC_PROJECTS: Project[] = [
   {
+    title: "HorrorGame",
+    description: "First-Person-Horrorspiel in Unity: Im Wald tote Vögel sammeln, während ein Spinosaurus per NavMesh jagt. Prozedurale Laufanimation per Code, Ausdauer-Sprint, Jumpscares. Link zum Spiel: https://et3rnityraiden.itch.io/it-is-here",
+    image: "/img-projects/HorrorGame.png",
+    technologies: ["C#", "Unity"],
+    code: "https://github.com/haslingerfabian/HorrorGame",
+    isCollab: false,
+  },
+  {
     title: "SYP4_MBOT_G1",
     description: "Robotik-Projekt mit MBot im Team.",
     image: "/img-projects/SYP4_MBOT_G1.jpg",
