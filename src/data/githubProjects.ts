@@ -37,7 +37,7 @@ const STATIC_PROJECTS: Project[] = [
   title: "PV-Ertragssteuerung",
   description:
       "Diplomarbeit: Entwicklung einer mobile Applikation zur Verwaltung und Steuerung einer PV-Anlage.",
-  image: "/img-projects/PV-Ertragssteuerung.png",
+  image: "/img-projects/PV-Ertragssteuerung_Logo.png",
   technologies: ["React Native", "Expo", "TypeScript", "React Nativa Skia", "Victory Native", "Python", "Flask", "Docker", "InfluxDB", "Raspberry Pi", "REST API"],
   code: "https://github.com/jonasaberger/DIPL_Ertragssteuerung_PV",
   isCollab: true,
@@ -80,7 +80,7 @@ const PROJECT_OVERRIDES: Record<string, { description?: string; image?: string }
   },
   Tierklinik: {
     description: "Tierklinik-Verwaltung auf Basis von Spring PetClinic (Java, Spring Boot).",
-    image: "petClinic.png"
+    image: "/img-projects/petClinic.png"
   },
   Todo: {
     description: "Todo-REST-API mit NestJS und TypeScript",
