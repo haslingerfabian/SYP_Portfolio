@@ -37,7 +37,7 @@ const STATIC_PROJECTS: Project[] = [
   title: "PV-Ertragssteuerung",
   description:
       "Diplomarbeit: Entwicklung einer mobile Applikation zur Verwaltung und Steuerung einer PV-Anlage.",
-  image: "/img-projects/PV-Ertragssteuerung_Logo.png",
+  image: "/img-projects/PV_Ertragssteuerung_Logo.png",
   technologies: ["React Native", "Expo", "TypeScript", "React Nativa Skia", "Victory Native", "Python", "Flask", "Docker", "InfluxDB", "Raspberry Pi", "REST API"],
   code: "https://github.com/jonasaberger/DIPL_Ertragssteuerung_PV",
   isCollab: true,
