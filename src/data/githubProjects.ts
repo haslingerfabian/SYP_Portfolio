@@ -100,6 +100,39 @@ const PROJECT_OVERRIDES: Record<string, { description?: string; image?: string }
   },
 };
 
+// Reihenfolge der Projekte
+const TOP_PROJECTS = [
+  "PV-Ertragssteuerung",
+  "HorrorGame",
+  "EscapeThe2DBackrooms",
+  "POS_SemesterProjekt",
+  "ClassNotes",
+  "SYP_Portfolio",
+  "Tierklinik",
+  "picturedrop",
+  "SYP4_MBOT_G1",
+  "Elden-Ring-Chatbot",
+];
+
+const BOTTOM_PROJECTS = [
+  "Patient",
+  "Todo",
+  "AzureZahlenraten",
+  "Graphen",
+  "Threads",
+];
+
+function sortProjects(projects: Project[]): Project[] {
+  const rank = (title: string) => {
+    const top = TOP_PROJECTS.indexOf(title);
+    if (top !== -1) return top;
+    const bottom = BOTTOM_PROJECTS.indexOf(title);
+    if (bottom !== -1) return 10_000 + bottom;
+    return 5_000; 
+  };
+  return [...projects].sort((a, b) => rank(a.title) - rank(b.title));
+}
+
 /** Repos, die gar nicht angezeigt werden sollen */
 const HIDDEN_REPOS = new Set<string>(["haslingerfabian"]);
 
@@ -145,7 +178,7 @@ export async function fetchGitHubProjects(): Promise<Project[]> {
         ...p,
         description: shortenDescription(p.description),
       }));
-      return normalizedStatic;
+      return sortProjects(normalizedStatic);
     }
 
     const data = await res.json();
@@ -154,7 +187,7 @@ export async function fetchGitHubProjects(): Promise<Project[]> {
         ...p,
         description: shortenDescription(p.description),
       }));
-      return normalizedStatic;
+      return sortProjects(normalizedStatic);
     }
 
     const githubProjects: Project[] = [];
@@ -193,12 +226,12 @@ export async function fetchGitHubProjects(): Promise<Project[]> {
       description: shortenDescription(p.description),
     }));
 
-    return [...githubProjects, ...normalizedStatic];
+    return sortProjects([...githubProjects, ...normalizedStatic]);
   } catch {
     const normalizedStatic = STATIC_PROJECTS.map((p) => ({
       ...p,
       description: shortenDescription(p.description),
     }));
-    return normalizedStatic;
+    return sortProjects(normalizedStatic);
   }
 }
