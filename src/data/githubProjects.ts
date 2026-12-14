@@ -37,7 +37,7 @@ const STATIC_PROJECTS: Project[] = [
   title: "PV-Ertragssteuerung",
   description:
       "Diplomarbeit: Entwicklung einer mobile Applikation zur Verwaltung und Steuerung einer PV-Anlage.",
-  image: "/svg/github.png",
+  image: "/img-projects/PV-Ertragssteuerung.png",
   technologies: ["React Native", "Expo", "TypeScript", "React Nativa Skia", "Victory Native", "Python", "Flask", "Docker", "InfluxDB", "Raspberry Pi", "REST API"],
   code: "https://github.com/jonasaberger/DIPL_Ertragssteuerung_PV",
   isCollab: true,
@@ -45,6 +45,63 @@ const STATIC_PROJECTS: Project[] = [
 ];
 
 const STATIC_TITLES = new Set(STATIC_PROJECTS.map((p) => p.title));
+
+/**
+ * Eigene Daten für Repos die automatisch von GitHub kommen
+ * Key = Repo-Name 
+ * -> description: überschreibt die GitHub-Beschreibung
+ * -> image: Pfad zu Bild
+ */
+const PROJECT_OVERRIDES: Record<string, { description?: string; image?: string }> = {
+  POS_SemesterProjekt: {
+    description:
+      "C# Programm zur Verwaltung von Flugzeugdaten. Zentrale REST-API in ASP.NET Core, an die mehrere Frontends wie Blazor oder WPF angebunden sind.",
+   image: "/img-projects/planeAPI.jpg",
+  },
+  ClassNotes: {
+    description:
+      "Full-Stack-Notiz-App mit Frontend (React), Backend (ASP.NET Core Minimal API), Datenbank (SQLite) und einer CI/CD-Pipeline.",
+  },
+  AzureZahlenraten: {
+    description:
+      "Zahlen raten im Browser, automatisch als Azure Static Web App deployt.",
+  },
+  Graphen: {
+    description: "Graph-Datenstruktur in Java mit Dijkstra-Algorithmus.",
+  },
+  GraphLabyrinth: {
+    description: "Liest ein Labyrinth aus einer Datei ein, baut daraus einen Graphen und findet den Weg zum Ausgang.",
+  },
+  Threads: {
+    description: "Übungen zu Multithreading in Java.",
+  },
+  Patient: {
+    description: "REST-API mit Spring Boot zur Verwaltung von Patientendaten in einer Datenbank (Controller, Service, Repository).",
+  },
+  Tierklinik: {
+    description: "Tierklinik-Verwaltung auf Basis von Spring PetClinic (Java, Spring Boot).",
+    image: "petClinic.png"
+  },
+  Todo: {
+    description: "Todo-REST-API mit NestJS und TypeScript",
+  },
+  TodoFrontend: {
+    description: "Clients für die Todo-API in C#. WPF-Desktop-App und Konsolen-App zum Anzeigen, Bearbeiten & Löschen von Todos (mit Unit-Tests)",
+  },
+  picturedrop: {
+    description:
+      "Web-App mit Workspaces und Daten aus Datenbank. Angular-Frontend und NestJS-Backend in TypeScript.",
+  },
+  JokeAPI: {
+    description: "React-App mit React Router, die Witze verschiedener Kategorien von einer öffentlichen Joke-API lädt.",
+  },
+  LocationFinder: {
+    description: "Desktop-Anwendung in WPF (C#) zum Anzeigen des ungefähren Standorts",
+  },
+};
+
+/** Repos, die gar nicht angezeigt werden sollen */
+const HIDDEN_REPOS = new Set<string>(["haslingerfabian"]);
 
 async function fetchLanguages(
   languagesUrl: string,
@@ -106,6 +163,7 @@ export async function fetchGitHubProjects(): Promise<Project[]> {
       if (repo.private) continue;
       if (repo.fork) continue;
       if (STATIC_TITLES.has(repo.name)) continue;
+      if (HIDDEN_REPOS.has(repo.name)) continue;
 
       const technologies = await fetchLanguages(
         repo.languages_url,
@@ -116,8 +174,9 @@ export async function fetchGitHubProjects(): Promise<Project[]> {
         technologies.push(repo.language);
       }
 
-      const image = `/img-projects/${repo.name}.jpg`;
-      const description = shortenDescription(repo.description);
+      const override = PROJECT_OVERRIDES[repo.name] ?? {};
+      const image = override.image ?? `/img-projects/${repo.name}.jpg`;
+      const description = shortenDescription(override.description ?? repo.description);
 
       githubProjects.push({
         title: repo.name,
